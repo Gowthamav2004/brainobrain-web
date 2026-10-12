@@ -1,0 +1,235 @@
+.home-page {
+  width: 100%;
+}
+
+/* Hero Carousel */
+.hero-section {
+  position: sticky;
+  top: 80px; /* height of navbar roughly */
+  height: calc(100vh - 80px);
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero-text-section {
+  position: relative;
+  z-index: 10;
+  background-color: rgba(255, 255, 255, 0.6) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.features-section {
+  position: relative;
+  z-index: 10;
+  background-color: var(--white);
+}
+
+.carousel-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out, transform 8s ease-in-out;
+  transform: scale(1.05);
+  z-index: 0;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(220, 240, 230, 0.7) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+.hero-title {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+
+.hero-title .text-red {
+  color: var(--primary-red);
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 40px;
+  padding: 0 20px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.carousel-indicators {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 2;
+}
+
+.indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  border: 2px solid var(--primary-green);
+  transition: all var(--transition-fast);
+  padding: 0;
+}
+
+.indicator.active {
+  background: var(--primary-green);
+  transform: scale(1.2);
+}
+
+/* Features */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.feature-card {
+  padding: 40px 30px;
+  border-radius: 20px;
+  text-align: center;
+  transition: transform var(--transition-normal);
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+}
+
+.feature-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  display: inline-block;
+  padding: 20px;
+  border-radius: 50%;
+}
+
+.green-icon {
+  background: rgba(4, 114, 77, 0.1);
+}
+
+.red-icon {
+  background: rgba(211, 47, 47, 0.1);
+}
+
+.feature-card h3 {
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+.feature-card p {
+  color: var(--text-light);
+}
+
+/* Programs Teaser */
+.programs-teaser {
+  background-color: var(--white);
+}
+
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.program-card {
+  background: var(--bg-light);
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  border-top: 5px solid var(--primary-green);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: all var(--transition-normal);
+}
+
+.program-card:hover {
+  border-top-color: var(--primary-red);
+  box-shadow: 0 15px 40px rgba(211, 47, 47, 0.1);
+}
+
+.program-card h3 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+.program-card p {
+  color: var(--text-light);
+  margin-bottom: 30px;
+  line-height: 1.8;
+}
+
+/* Testimonials */
+.testimonials-section {
+  text-align: center;
+}
+
+.testimonial-card {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 50px;
+}
+
+.quote {
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+
+.author {
+  font-weight: 700;
+  color: var(--primary-green);
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.8rem;
+  }
+  .hero-buttons {
+    flex-direction: column;
+    padding: 0 40px;
+  }
+}

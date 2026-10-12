@@ -1,0 +1,18 @@
+/* App.css is intentionally left minimal. Most styles are in index.css and modular component css files. */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: 56px; /* Offset for top header bar */
+}
+
+@media (max-width: 900px) {
+  .main-content {
+    padding-top: 60px; /* Offset for mobile header */
+  }
+}
+

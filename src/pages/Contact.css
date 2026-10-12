@@ -1,0 +1,211 @@
+.contact-page {
+  background: var(--bg-light);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.contact-card {
+  padding: 40px;
+  border-radius: 20px;
+}
+
+.contact-card h2 {
+  margin-bottom: 10px;
+}
+
+.text-light {
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+
+.mt-10 {
+  margin-top: 25px;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mr-2 {
+  margin-right: 8px;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 20px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 15px 20px;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: var(--white);
+  transition: all var(--transition-fast);
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--primary-green);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(4, 114, 77, 0.1);
+}
+
+.district-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007CB2%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 20px top 50%;
+  background-size: 12px auto;
+}
+
+.center-result {
+  margin-top: 30px;
+  background: rgba(4, 114, 77, 0.05);
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid var(--primary-green);
+}
+
+.center-info {
+  display: flex;
+  gap: 15px;
+}
+
+.result-icon {
+  color: var(--primary-red);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.center-info h4 {
+  margin-bottom: 5px;
+  font-size: 1.2rem;
+}
+
+/* Master Franchise */
+.master-franchise-details {
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.mf-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.mf-info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  text-align: center;
+}
+
+.icon-wrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--white);
+}
+
+.green-bg { background-color: var(--primary-green); }
+.red-bg { background-color: var(--primary-red); }
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .enquiry-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   SIDE-BY-SIDE ENQUIRY CARDS
+   ═══════════════════════════════════════════ */
+.enquiry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.enquiry-card {
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.enquiry-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+.enquiry-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 24px;
+  margin: -40px -40px 24px -40px;
+  color: #fff;
+}
+
+.enquiry-card-header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #fff;
+}
+
+.franchise-header {
+  background: linear-gradient(135deg, var(--primary-green), var(--primary-green-light));
+}
+
+.student-header {
+  background: linear-gradient(135deg, var(--primary-red), var(--primary-red-light));
+}
+
+/* ═══════════════════════════════════════════
+   FORM STATUS ALERTS
+   ═══════════════════════════════════════════ */
+.form-status {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+.form-status.success {
+  color: #15803d;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.form-status.error {
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+

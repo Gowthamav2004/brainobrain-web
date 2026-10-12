@@ -1,0 +1,190 @@
+.about-hero {
+  background: linear-gradient(135deg, var(--primary-green-dark) 0%, var(--primary-green) 100%);
+  padding: 100px 20px 80px;
+  border-bottom-left-radius: 50px;
+  border-bottom-right-radius: 50px;
+}
+
+.text-white { color: white !important; }
+.text-left { text-align: left; }
+.text-left::after { left: 0; transform: none; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.about-card {
+  transition: transform var(--transition-normal);
+}
+
+.about-card:hover {
+  transform: translateY(-5px);
+}
+
+.bg-green-light .section-title::after {
+  background-color: var(--white);
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .col-span-2 {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .hidden-mobile {
+    display: none !important;
+  }
+}
+
+.vm-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vm-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Ribbon Card Container */
+.ribbon-container {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  flex-wrap: wrap;
+  padding: 4rem 0;
+  background-color: #f4f6f9; /* Light background to match template */
+  border-radius: 30px;
+  margin-top: 2rem;
+}
+
+.ribbon-card-wrapper {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-width: 280px;
+  max-width: 400px;
+  margin-bottom: 4rem;
+  filter: drop-shadow(0 15px 25px rgba(0,0,0,0.1));
+  display: flex;
+  flex-direction: column;
+}
+
+.ribbon-card-inner {
+  background: white;
+  border-radius: 20px;
+  padding: 3.5rem 2.5rem;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  min-height: 380px;
+  flex: 1;
+}
+
+.ribbon-icon-wrapper {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+}
+
+.ribbon-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.ribbon-text {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 3D Ribbon Shapes */
+.ribbon-wing-left,
+.ribbon-wing-right {
+  position: absolute;
+  bottom: 10px; /* Above the bottom bar slightly to overlap */
+  width: 40px;
+  height: 90px;
+  z-index: 1;
+}
+
+.ribbon-wing-left {
+  left: -20px;
+  clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 100%);
+  border-bottom-left-radius: 20px;
+}
+
+.ribbon-wing-right {
+  right: -20px;
+  clip-path: polygon(0 0, 100% 30%, 100% 100%, 0 100%);
+  border-bottom-right-radius: 20px;
+}
+
+.ribbon-bottom-bar {
+  position: absolute;
+  bottom: -20px; /* Stick out below white card */
+  left: -20px;
+  right: -20px;
+  height: 60px; /* Connects wings and goes behind card */
+  z-index: 1;
+  border-radius: 0 0 30px 30px;
+}
+
+.ribbon-number-tab {
+  position: absolute;
+  bottom: -45px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 45px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
+}
+
+/* Colors for specific ribbons */
+.ribbon-yellow .ribbon-wing-left,
+.ribbon-yellow .ribbon-wing-right,
+.ribbon-yellow .ribbon-bottom-bar {
+  background-color: var(--primary-yellow);
+}
+.ribbon-yellow .ribbon-number-tab {
+  background: linear-gradient(to bottom, var(--primary-yellow), #d9a016);
+  color: #333;
+}
+
+.ribbon-green .ribbon-wing-left,
+.ribbon-green .ribbon-wing-right,
+.ribbon-green .ribbon-bottom-bar {
+  background-color: var(--primary-green);
+}
+.ribbon-green .ribbon-number-tab {
+  background: linear-gradient(to bottom, var(--primary-green), var(--primary-green-dark));
+}
+
+.ribbon-red .ribbon-wing-left,
+.ribbon-red .ribbon-wing-right,
+.ribbon-red .ribbon-bottom-bar {
+  background-color: var(--primary-red);
+}
+.ribbon-red .ribbon-number-tab {
+  background: linear-gradient(to bottom, var(--primary-red), #b72721);
+}

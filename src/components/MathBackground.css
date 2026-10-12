@@ -1,0 +1,33 @@
+.math-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none; /* Let clicks pass through to content */
+  z-index: -1;
+}
+
+.math-element {
+  position: absolute;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', sans-serif; /* Playful font for kids */
+  font-weight: bold;
+  user-select: none;
+  animation: float-around 20s infinite linear;
+}
+
+@keyframes float-around {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  33% {
+    transform: translateY(-50px) rotate(45deg) scale(1.1);
+  }
+  66% {
+    transform: translateY(20px) rotate(-30deg) scale(0.9);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}

@@ -1,0 +1,8 @@
+.page-container {
+  min-height: 80vh;
+}
+.p-8 { padding: 2rem; }
+.rounded-xl { border-radius: 1rem; }
+.mt-10 { margin-top: 2.5rem; }
+.text-center { text-align: center; }
+.text-lg { font-size: 1.125rem; color: var(--text-light); }
