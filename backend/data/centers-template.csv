@@ -1,0 +1,2 @@
+name,slug,city,district,address,pincode,phone,whatsapp,email,timings,lat,lng,google_review_url,instagram_url,facebook_url
+Brainobrain Example,example-center,Example City,Example District,"12 Sample Street, Example City",600001,9600000000,919600000000,example@brainobrain.local,"Mon–Sat, 10:00 AM – 6:00 PM",13.0827,80.2707,https://search.google.com/local/writereview?placeid=REPLACE_ME,https://www.instagram.com/example,https://www.facebook.com/example

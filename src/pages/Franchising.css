@@ -242,9 +242,29 @@
 @media (max-width: 900px) {
   .locations-layout {
     grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
   }
   
   .map-col iframe {
-    min-height: 300px;
+    min-height: 320px;
   }
 }
+
+@media (max-width: 600px) {
+  .location-item {
+    padding: 18px 15px !important;
+  }
+
+  .location-actions {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .location-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+

@@ -171,12 +171,12 @@
   color: #333;
 }
 
-.ribbon-green .ribbon-wing-left,
-.ribbon-green .ribbon-wing-right,
-.ribbon-green .ribbon-bottom-bar {
+.ribbon-card-green .ribbon-wing-left,
+.ribbon-card-green .ribbon-wing-right,
+.ribbon-card-green .ribbon-bottom-bar {
   background-color: var(--primary-green);
 }
-.ribbon-green .ribbon-number-tab {
+.ribbon-card-green .ribbon-number-tab {
   background: linear-gradient(to bottom, var(--primary-green), var(--primary-green-dark));
 }
 

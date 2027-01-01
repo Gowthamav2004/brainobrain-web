@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Lock } from 'lucide-react';
+import { API_URL } from '../../config/api';
 
 const AdminLogin = () => {
   const [username, setUsername] = useState('');
@@ -10,22 +11,25 @@ const AdminLogin = () => {
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    setError('');
+    const isEmail = username.includes('@');
     try {
-      const res = await fetch('http://localhost:3001/api/login', {
+      const res = await fetch(isEmail ? `${API_URL}/api/auth/login` : `${API_URL}/api/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password })
+        body: JSON.stringify(isEmail ? { email: username, password } : { username, password })
       });
       const data = await res.json();
-      
-      if (data.success) {
+
+      if (data.success && data.token) {
         localStorage.setItem('adminToken', data.token);
+        if (data.user) localStorage.setItem('adminUser', JSON.stringify(data.user));
         navigate('/admin/dashboard');
       } else {
         setError(data.error || 'Login failed');
       }
     } catch (err) {
-      setError('Error connecting to server');
+      setError('Cannot reach the server. In the backend folder, run npm start, then try again.');
     }
   };
 
@@ -43,7 +47,7 @@ const AdminLogin = () => {
           <div className="form-group mb-4">
             <input 
               type="text" 
-              placeholder="Username" 
+              placeholder="Email or username" 
               value={username}
               onChange={e => setUsername(e.target.value)}
               required 

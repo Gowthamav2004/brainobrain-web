@@ -7,12 +7,19 @@
 
 .main-content {
   flex: 1;
-  padding-top: 56px; /* Offset for top header bar */
+  padding-top: 122px; /* Offset for top header bar + 4-button action ribbon */
+}
+
+.main-content.main-content-admin {
+  padding-top: 0;
 }
 
 @media (max-width: 900px) {
   .main-content {
-    padding-top: 60px; /* Offset for mobile header */
+    padding-top: 136px; /* Offset for mobile header + action ribbon */
+  }
+  .main-content.main-content-admin {
+    padding-top: 0;
   }
 }
 

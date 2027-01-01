@@ -1,8 +1,68 @@
 .page-container {
   min-height: 80vh;
 }
-.p-8 { padding: 2rem; }
-.rounded-xl { border-radius: 1rem; }
-.mt-10 { margin-top: 2.5rem; }
-.text-center { text-align: center; }
-.text-lg { font-size: 1.125rem; color: var(--text-light); }
+
+.program-card-clean {
+  border: none !important;
+  outline: none;
+}
+
+.programs-split-grid {
+  align-items: stretch;
+}
+
+.course-content-list {
+  max-width: 720px;
+  margin: 1.5rem auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.course-content-row,
+.why-point-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 1.05rem;
+  color: #374151;
+  line-height: 1.5;
+}
+
+.course-arrow {
+  color: var(--primary-red);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.why-official-section {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.why-points-panel {
+  background: #fce7f3;
+  background-image:
+    radial-gradient(rgba(236, 72, 153, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border-radius: 18px;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.brush-badge {
+  display: inline-flex;
+  background: var(--primary-green-dark);
+  color: #fff;
+  font-weight: 800;
+  padding: 10px 22px;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%);
+}
+
+@media (max-width: 768px) {
+  .programs-split-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

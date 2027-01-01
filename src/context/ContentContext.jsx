@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { API_URL } from '../config/api';
 
 const ContentContext = createContext();
 
@@ -22,6 +23,22 @@ const defaultContent = {
     stats3Label: "Centres Worldwide",
     stats4Value: "500K+",
     stats4Label: "Students Worldwide",
+    heroSlide1: "/carousel_2.jpg",
+    heroSlide2: "/carousel_3.jpg",
+    heroSlide3: "/carousel_4.jpg",
+    heroSlide4: "/carousel_5.jpg",
+    videoHeading: "BRAINOBRAIN: WHERE LEADERS OF TOMORROW BEGIN THEIR JOURNEY TODAY",
+    videoUrl: "https://www.youtube.com/embed/IrlFVYMPgYQ?enablejsapi=1&autoplay=1",
+    videoPosterImage: "/Video-image.png",
+    journey1Image: "/journey 1.png",
+    journey1Title: "VISIT OUR LEARNING CENTER",
+    journey1Desc: "We'll share our approach, answer your questions, and guide you through the application process.",
+    journey2Image: "/Journey 2.png",
+    journey2Title: "ENGAGE WITH OUR SKILLS TRAINING PROGRAM",
+    journey2Desc: "Each program is 3 months long, with sessions held on weekends.",
+    journey3Image: "/Journey 3.png",
+    journey3Title: "WATCH CHILD CONFIDENTLY ACHIEVE AS THEY PRACTICE",
+    journey3Desc: "You'll see remarkable improvement in motivation & self-assurance.",
     testimonialTitle: "What Leaders Say",
     testimonialQuote: "\"Children from Brainobrain demonstrate extraordinary powers and do things that they all thought was impossible... I have no doubt, these children will make this a better country & better world.\"",
     testimonialAuthor: "- NR Narayana Murthy, Chief Mentor, Infosys"
@@ -87,33 +104,76 @@ const defaultContent = {
   }
 };
 
+const defaultSettings = {
+  phone: '9600001600',
+  email: 'brainobrainmadurai@gmail.com',
+  address_line1: "St.Mary's Loyala Complex, Indian Overseas Bank Upstairs",
+  address_line2: 'East Veli St, New Mahalipatti Road',
+  city: 'Madurai',
+  pincode: '625001',
+  whatsapp: '919600001600',
+  whatsapp_chat_url: 'https://wa.me/919600001600?text=Hello%20Brainobrain%20Madurai%2C%20I%20would%20like%20to%20know%20more%20about%20Admissions%20and%20Demo%20Classes.',
+  instagram_url: 'https://www.instagram.com/brainobrain_madurai/?hl=en',
+  instagram_handle: '@brainobrain_madurai',
+  instagram_followers: '744+',
+  facebook_url: 'https://www.facebook.com/brainobrainmadurai',
+  facebook_handle: 'Brainobrain Madurai',
+  facebook_likes: '1.2K+',
+  google_maps_link: 'https://maps.app.goo.gl/AkX4CykFDXDVqS6Z7',
+  google_maps_embed: 'https://maps.google.com/maps?q=East+Veli+Street,+New+Mahalipatti+Road,+Madurai+-+625001&t=&z=15&ie=UTF8&iwloc=&output=embed',
+  site_title: 'Brainobrain Madurai',
+  logo_url: '/logo.png'
+};
+
 export const ContentProvider = ({ children }) => {
   const [content, setContent] = useState(defaultContent);
+  const [settings, setSettings] = useState(defaultSettings);
   const [loading, setLoading] = useState(true);
 
-  const fetchContent = async () => {
+  const fetchContentAndSettings = useCallback(async () => {
     try {
-      const res = await fetch('http://localhost:3001/api/content');
-      const data = await res.json();
-      if (Object.keys(data).length > 0) {
-        setContent(data);
+      const [contentRes, settingsRes] = await Promise.all([
+        fetch(`${API_URL}/api/content`).catch(() => null),
+        fetch(`${API_URL}/api/settings`).catch(() => null)
+      ]);
+
+      if (contentRes && contentRes.ok) {
+        const data = await contentRes.json();
+        if (data && Object.keys(data).length > 0) {
+          const merged = { ...defaultContent };
+          for (const page of Object.keys(data)) {
+            merged[page] = { ...(defaultContent[page] || {}), ...(data[page] || {}) };
+          }
+          setContent(merged);
+        }
+      }
+
+      if (settingsRes && settingsRes.ok) {
+        const sData = await settingsRes.json();
+        if (sData && Object.keys(sData).length > 0) {
+          setSettings(prev => ({ ...prev, ...sData }));
+        }
       }
     } catch (err) {
-      console.error('Failed to fetch content, using defaults', err);
+      console.error('Failed to fetch content or settings, using defaults', err);
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    fetchContent();
-  }, []);
+    fetchContentAndSettings();
+  }, [fetchContentAndSettings]);
 
   const saveContent = async (newContent) => {
     try {
-      const res = await fetch('http://localhost:3001/api/content', {
+      const token = localStorage.getItem('adminToken');
+      const res = await fetch(`${API_URL}/api/content`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+        },
         body: JSON.stringify(newContent)
       });
       if (res.ok) {
@@ -127,8 +187,37 @@ export const ContentProvider = ({ children }) => {
     }
   };
 
+  const saveSettings = async (newSettings) => {
+    try {
+      const token = localStorage.getItem('adminToken');
+      const res = await fetch(`${API_URL}/api/settings`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify(newSettings)
+      });
+      if (res.ok) {
+        setSettings(prev => ({ ...prev, ...newSettings }));
+        return true;
+      }
+      return false;
+    } catch (err) {
+      console.error('Failed to save settings', err);
+      return false;
+    }
+  };
+
   return (
-    <ContentContext.Provider value={{ content, saveContent, loading }}>
+    <ContentContext.Provider value={{
+      content,
+      saveContent,
+      settings,
+      saveSettings,
+      refreshSettings: fetchContentAndSettings,
+      loading
+    }}>
       {children}
     </ContentContext.Provider>
   );

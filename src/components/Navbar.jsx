@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, Home, Info, BookOpen, Award, Phone, Image, Calendar, FileText, Mail, PhoneCall, ChevronRight } from 'lucide-react';
+import { useContent } from '../context/ContentContext';
 import './Navbar.css';
 
 const Navbar = () => {
@@ -8,6 +9,10 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const location = useLocation();
+  const { settings } = useContent();
+
+  const phone = settings?.phone || '9600001600';
+  const email = settings?.email || 'brainobrainmadurai@gmail.com';
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -19,9 +24,9 @@ const Navbar = () => {
     { label: 'HOME', path: '/', icon: <Home size={20} /> },
     { label: 'ABOUT US', path: '/aboutus', icon: <Info size={20} /> },
     {
-      label: 'PROGRAMS', icon: <BookOpen size={20} />, dropdown: [
-        { label: 'Brainobrain Abacus', path: '/classes' },
-        { label: 'NLP Leadership Camp', path: '/classes/nlp' },
+      label: 'COURSES', icon: <BookOpen size={20} />, dropdown: [
+        { label: 'Brainobrain', path: '/classes' },
+        { label: 'NLP Camp', path: '/classes/nlp' },
       ]
     },
     { label: 'FRANCHISE', path: '/franchising', icon: <Award size={20} /> },
@@ -45,25 +50,45 @@ const Navbar = () => {
       {/* ─── Top Header Bar ─── */}
       <div className="top-header">
         <div className="top-header-inner">
-          <Link to="/" className="top-header-logo">
-            <img src="/logo.png" alt="Brainobrain Logo" className="top-logo-img" />
-            <span className="top-logo-text">
-              <span className="logo-title"><span className="text-green">Braino</span><span className="text-red">brain</span></span>
-              <span className="logo-subtext">Madurai</span>
-            </span>
+          <Link to="/" className="top-header-logo" aria-label="Brainobrain Home">
+            <img src={encodeURI(settings?.logo_url || '/logo.png')} alt="Brainobrain" className="top-logo-img" />
           </Link>
           <div className="top-header-right">
-            <a href="tel:9600001600" className="top-header-item">
-              <PhoneCall size={14} />
-              <span>9600001600</span>
+            <a href={`tel:${phone}`} className="top-header-item">
+              <PhoneCall size={18} />
+              <span>{phone}</span>
             </a>
-            <a href="mailto:brainobrainmadurai@gmail.com" className="top-header-item">
-              <Mail size={14} />
-              <span>brainobrainmadurai@gmail.com</span>
+            <a href={`mailto:${email}`} className="top-header-item">
+              <Mail size={18} />
+              <span>{email}</span>
             </a>
             <Link to="/contactus" className="top-header-cta">Find Center</Link>
           </div>
         </div>
+      </div>
+
+      {/* ─── 4-Action Chevron Ribbon Bar ─── */}
+      <div className="header-action-ribbon" role="navigation" aria-label="Quick Actions">
+        <Link to="/franchising" className="ribbon-seg ribbon-blue">
+          FIND YOUR NEAREST CENTER
+        </Link>
+        <button
+          type="button"
+          className="ribbon-seg ribbon-coral"
+          onClick={() => window.dispatchEvent(new Event('openBookTrialModal'))}
+        >
+          BOOK A FREE TRIAL CLASS
+        </button>
+        <Link to="/contactus" className="ribbon-seg ribbon-green">
+          POST AN ENQUIRY
+        </Link>
+        <button
+          type="button"
+          className="ribbon-seg ribbon-amber"
+          onClick={() => window.dispatchEvent(new Event('openReferFriendModal'))}
+        >
+          REFER A FRIEND
+        </button>
       </div>
 
       {/* ─── Sidebar ─── */}
@@ -122,12 +147,8 @@ const Navbar = () => {
 
       {/* ─── Mobile Header ─── */}
       <div className="mobile-header">
-        <Link to="/" className="mobile-header-logo">
-          <img src="/logo.png" alt="Brainobrain Logo" className="mobile-logo-img" />
-          <span className="top-logo-text">
-            <span className="logo-title"><span className="text-green">Braino</span><span className="text-red">brain</span></span>
-            <span className="logo-subtext">Madurai</span>
-          </span>
+        <Link to="/" className="mobile-header-logo" aria-label="Brainobrain Home">
+          <img src="/logo.png" alt="Brainobrain" className="mobile-logo-img" />
         </Link>
         <button className="mobile-menu-toggle" onClick={() => setMobileOpen(!mobileOpen)}>
           {mobileOpen ? <X size={28} color="var(--primary-green)" /> : <Menu size={28} color="var(--primary-green)" />}

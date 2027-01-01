@@ -1,8 +1,157 @@
 .page-container {
   min-height: 80vh;
 }
-.p-8 { padding: 2rem; }
-.rounded-xl { border-radius: 1rem; }
-.mt-10 { margin-top: 2.5rem; }
-.text-center { text-align: center; }
-.text-lg { font-size: 1.125rem; color: var(--text-light); }
+
+.nlp-body {
+  margin-top: 2rem;
+  padding-bottom: 6rem;
+}
+
+.nlp-split-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-bottom: 6rem;
+}
+
+.nlp-bottom-row {
+  align-items: flex-start;
+  margin-bottom: 0;
+}
+
+.nlp-heading {
+  color: var(--primary-green-dark);
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.nlp-text {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #4b5563;
+  margin: 0 0 1rem;
+}
+
+.nlp-media-stack {
+  position: relative;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nlp-dots {
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+  width: 200px;
+  height: 200px;
+  background-image: radial-gradient(circle, #ccc 2px, transparent 2.5px);
+  background-size: 15px 15px;
+  z-index: 0;
+}
+
+.nlp-photo {
+  position: absolute;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  border: 6px solid white;
+}
+
+.nlp-photo img,
+.nlp-single-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nlp-photo-a {
+  top: 5%;
+  right: 10%;
+  width: 250px;
+  height: 180px;
+  z-index: 2;
+}
+
+.nlp-photo-b {
+  bottom: 10%;
+  left: 10%;
+  width: 300px;
+  height: 220px;
+  z-index: 3;
+}
+
+.nlp-single-photo {
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.nlp-outcomes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nlp-outcomes-list li {
+  font-size: 1.05rem;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+/* Mobile: content first, then images */
+@media (max-width: 900px) {
+  .nlp-split-row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-bottom: 3.5rem;
+  }
+
+  .nlp-top-row .nlp-copy {
+    order: 1;
+  }
+
+  .nlp-top-row .nlp-media-stack {
+    order: 2;
+    height: auto;
+    min-height: 280px;
+    width: 100%;
+  }
+
+  .nlp-bottom-row .nlp-outcomes {
+    order: 1;
+  }
+
+  .nlp-bottom-row .nlp-single-photo {
+    order: 2;
+  }
+
+  .nlp-photo-a,
+  .nlp-photo-b {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    bottom: auto;
+    width: min(100%, 320px);
+    height: 200px;
+    margin: 0 auto 16px;
+  }
+
+  .nlp-dots {
+    display: none;
+  }
+
+  .nlp-media-stack {
+    flex-direction: column;
+  }
+}

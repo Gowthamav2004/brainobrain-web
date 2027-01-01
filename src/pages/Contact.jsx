@@ -1,8 +1,14 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Send, Building2, GraduationCap } from 'lucide-react';
+import { Phone, Mail, Send, Building2, GraduationCap } from 'lucide-react';
+import { useContent } from '../context/ContentContext';
+import { API_URL } from '../config/api';
 import './Contact.css';
 
 const Contact = () => {
+  const { settings } = useContent();
+
+  const phone = settings?.phone || '9600001600';
+  const email = settings?.email || 'brainobrainmadurai@gmail.com';
   // Franchise enquiry form state
   const [franchiseData, setFranchiseData] = useState({
     name: '', email: '', phone: '', city: '', address: '', message: ''
@@ -28,7 +34,7 @@ const Contact = () => {
   const handleFranchiseSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch('http://localhost:3001/api/contact', {
+      const res = await fetch(`${API_URL}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...franchiseData, type: 'franchise' })
@@ -48,7 +54,7 @@ const Contact = () => {
   const handleStudentSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch('http://localhost:3001/api/contact', {
+      const res = await fetch(`${API_URL}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...studentData, type: 'student' })
@@ -149,27 +155,27 @@ const Contact = () => {
 
         {/* Master Franchise Details */}
         <div className="master-franchise-details glass mt-10 mx-auto" style={{ maxWidth: '1000px' }}>
-          <h2 className="text-center">Brainobrain Madurai</h2>
-          <div className="mf-info-grid mt-10" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '30px', textAlign: 'center' }}>
+          <h2 className="text-center" style={{ color: 'var(--primary-green-dark)' }}>Brainobrain Madurai</h2>
+          <div className="mf-info-grid mt-10" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '24px', textAlign: 'center', alignItems: 'center' }}>
+            <div className="mf-info-item flex-center flex-column">
+              <img
+                src="/images/contact-mascot.png"
+                alt="Brainobrain Mascot"
+                style={{ width: '140px', height: 'auto', objectFit: 'contain', marginBottom: '8px' }}
+              />
+            </div>
             <div className="mf-info-item flex-center flex-column">
               <div className="icon-wrapper green-bg mx-auto mb-4"><Phone /></div>
               <div>
                 <h5>Phone</h5>
-                <p>9600001600</p>
+                <p><a href={`tel:${phone}`} style={{ color: 'inherit', textDecoration: 'none' }}>{phone}</a></p>
               </div>
             </div>
             <div className="mf-info-item flex-center flex-column">
               <div className="icon-wrapper red-bg mx-auto mb-4"><Mail /></div>
               <div>
                 <h5>Email</h5>
-                <p>brainobrainmadurai@gmail.com</p>
-              </div>
-            </div>
-            <div className="mf-info-item flex-center flex-column">
-              <div className="icon-wrapper green-bg mx-auto mb-4"><MapPin /></div>
-              <div>
-                <h5>Location</h5>
-                <p>East Veli Street, New Mahalipatti Road,<br/>Madurai - 625001</p>
+                <p><a href={`mailto:${email}`} style={{ color: 'inherit', textDecoration: 'none' }}>{email}</a></p>
               </div>
             </div>
           </div>

@@ -1,0 +1,172 @@
+.refer-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 2500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.refer-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #006837;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 26px 28px 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.refer-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #111827;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.refer-modal-title {
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 18px;
+  letter-spacing: 0.4px;
+}
+
+.refer-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.refer-modal-form > input,
+.refer-modal-form > textarea,
+.refer-phone-row {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 3px;
+  border: none;
+  overflow: hidden;
+}
+
+.refer-modal-form > input,
+.refer-modal-form > textarea {
+  padding: 11px 14px;
+  font-size: 0.94rem;
+  color: #111827;
+  font-family: inherit;
+}
+
+.refer-modal-form > textarea {
+  resize: vertical;
+}
+
+.refer-phone-row {
+  display: flex;
+  align-items: center;
+}
+
+.refer-phone-prefix {
+  padding: 11px 10px 11px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #111827;
+  border-right: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+.refer-phone-row input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 11px 12px;
+  font-size: 0.94rem;
+  color: #111827;
+  font-family: inherit;
+}
+
+.refer-radio-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 4px 0 2px;
+}
+
+.refer-radio-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.refer-subtitle {
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 6px 0 4px;
+}
+
+.refer-submit-btn {
+  margin-top: 6px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 3px;
+  background: #f59e0b;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.refer-submit-btn:hover {
+  background: #d97706;
+}
+
+.refer-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.refer-status {
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.refer-status.success {
+  background: rgba(255, 255, 255, 0.95);
+  color: #065f46;
+}
+
+.refer-status.error {
+  background: #fee2e2;
+  color: #b91c1c;
+}

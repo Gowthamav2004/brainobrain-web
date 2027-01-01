@@ -177,3 +177,59 @@
 .bio-link svg {
   color: #ccc;
 }
+
+/* ─── Mobile & Tablet Responsive ─── */
+@media (max-width: 900px) {
+  .floating-socials {
+    top: auto;
+    bottom: 16px;
+    right: 16px;
+    transform: none;
+    flex-direction: row;
+    padding: 7px 12px;
+    border-radius: 40px;
+    gap: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.96);
+    z-index: 998;
+  }
+
+  .social-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .social-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .social-icon:hover {
+    transform: scale(1.1);
+  }
+
+  /* Disable hover popover on touch screens */
+  .mini-profile-card {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .floating-socials {
+    bottom: 12px;
+    right: 12px;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .social-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .social-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+

@@ -20,7 +20,7 @@ https.get('https://brainobrain.com/franchising.html', (resp) => {
     while ((match = pRegex.exec(data)) !== null) {
       paragraphs.push(match[1].replace(/<[^>]*>?/gm, '').trim());
     }
-    
+      
     // Extract h2/h3
     const hRegex = /<h[23][^>]*>([\s\S]*?)<\/h[23]>/g;
     const headings = [];

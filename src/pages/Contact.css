@@ -129,16 +129,6 @@ input:focus, textarea:focus, select:focus {
 .green-bg { background-color: var(--primary-green); }
 .red-bg { background-color: var(--primary-red); }
 
-@media (max-width: 900px) {
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .enquiry-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ═══════════════════════════════════════════
    SIDE-BY-SIDE ENQUIRY CARDS
    ═══════════════════════════════════════════ */
@@ -207,5 +197,25 @@ input:focus, textarea:focus, select:focus {
   color: #dc2626;
   background: #fef2f2;
   border: 1px solid #fecaca;
+}
+
+/* Mobile: stack enquiry forms one under the other (must come after grid rule) */
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .enquiry-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .enquiry-card-header {
+    margin: -24px -24px 20px -24px;
+  }
+
+  .contact-card {
+    padding: 24px;
+  }
 }
 

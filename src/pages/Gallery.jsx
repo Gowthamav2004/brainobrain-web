@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { API_URL, resolveAssetUrl } from '../config/api';
 import './Gallery.css';
 
 const Gallery = () => {
@@ -16,7 +17,7 @@ const Gallery = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
-    fetch('http://localhost:3001/api/gallery')
+    fetch(`${API_URL}/api/gallery`)
       .then(res => {
         if (!res.ok) throw new Error('Network response was not ok');
         return res.json();
@@ -57,7 +58,7 @@ const Gallery = () => {
             {images.map((src, index) => (
               <img 
                 key={index} 
-                src={src} 
+                src={resolveAssetUrl(src)} 
                 alt={`Gallery ${index + 1}`} 
                 style={{ width: '100%', flexShrink: 0, objectFit: 'contain', backgroundColor: '#1a1a1a', height: '500px', cursor: 'pointer' }}
                 onClick={() => setIsModalOpen(true)}
@@ -99,7 +100,7 @@ const Gallery = () => {
           {images.map((src, index) => (
             <div key={index} style={{ overflow: 'hidden', borderRadius: '0.5rem', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)', cursor: 'pointer' }} onClick={() => { setCurrentIndex(index); setIsModalOpen(true); }}>
               <img 
-                src={src} 
+                src={resolveAssetUrl(src)} 
                 alt={`Thumbnail ${index + 1}`} 
                 style={{ width: '100%', height: '150px', objectFit: 'cover', transition: 'transform 0.3s' }}
                 onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
@@ -121,7 +122,7 @@ const Gallery = () => {
           </button>
           
           <img 
-            src={images[currentIndex]} 
+            src={resolveAssetUrl(images[currentIndex])} 
             alt="Fullscreen Gallery" 
             style={{ width: '100%', height: '100%', padding: '4rem', objectFit: 'contain' }}
           />

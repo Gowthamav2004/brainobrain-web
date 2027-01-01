@@ -7,6 +7,12 @@ export default defineConfig({
   server: {
     watch: {
       ignored: ['**/public/**']
+    },
+    proxy: {
+      '/api': { target: 'http://localhost:3001', changeOrigin: true },
+      '/media': { target: 'http://localhost:3001', changeOrigin: true },
+      '/uploads': { target: 'http://localhost:3001', changeOrigin: true },
+      '/auth': { target: 'http://localhost:3001', changeOrigin: true }
     }
   }
 })
