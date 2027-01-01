@@ -105,14 +105,14 @@ const defaultContent = {
 };
 
 const defaultSettings = {
-  phone: '9600001600',
+  phone: '9600001300',
   email: 'brainobrainmadurai@gmail.com',
   address_line1: "St.Mary's Loyala Complex, Indian Overseas Bank Upstairs",
   address_line2: 'East Veli St, New Mahalipatti Road',
   city: 'Madurai',
   pincode: '625001',
-  whatsapp: '919600001600',
-  whatsapp_chat_url: 'https://wa.me/919600001600?text=Hello%20Brainobrain%20Madurai%2C%20I%20would%20like%20to%20know%20more%20about%20Admissions%20and%20Demo%20Classes.',
+  whatsapp: '919600001300',
+  whatsapp_chat_url: 'https://wa.me/919600001300?text=Hello%20Brainobrain%20Madurai%2C%20I%20would%20like%20to%20know%20more%20about%20Admissions%20and%20Demo%20Classes.',
   instagram_url: 'https://www.instagram.com/brainobrain_madurai/?hl=en',
   instagram_handle: '@brainobrain_madurai',
   instagram_followers: '744+',

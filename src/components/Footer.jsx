@@ -6,7 +6,7 @@ import './Footer.css';
 const Footer = () => {
   const { settings } = useContent();
 
-  const phone = settings?.phone || '9600001600';
+  const phone = settings?.phone || '9600001300';
   const email = settings?.email || 'brainobrainmadurai@gmail.com';
   const addressLine1 = settings?.address_line1 || 'East Veli Street';
   const addressLine2 = settings?.address_line2 || 'New Mahalipatti Road';
@@ -14,7 +14,7 @@ const Footer = () => {
   const pincode = settings?.pincode || '625001';
   const instaUrl = settings?.instagram_url || 'https://www.instagram.com/brainobrain_madurai/';
   const fbUrl = settings?.facebook_url || 'https://www.facebook.com/brainobrainmadurai';
-  const waUrl = settings?.whatsapp_chat_url || `https://wa.me/${settings?.whatsapp || '919600001600'}`;
+  const waUrl = settings?.whatsapp_chat_url || `https://wa.me/${settings?.whatsapp || '919600001300'}`;
 
   return (
     <footer className="footer">

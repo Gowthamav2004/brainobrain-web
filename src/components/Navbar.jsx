@@ -11,7 +11,7 @@ const Navbar = () => {
   const location = useLocation();
   const { settings } = useContent();
 
-  const phone = settings?.phone || '9600001600';
+  const phone = settings?.phone || '9600001300';
   const email = settings?.email || 'brainobrainmadurai@gmail.com';
 
   // Close mobile menu on route change
@@ -159,8 +159,8 @@ const Navbar = () => {
       {mobileOpen && <div className="mobile-overlay" onClick={() => setMobileOpen(false)} />}
       <div className={`mobile-drawer ${mobileOpen ? 'open' : ''}`}>
         <div className="mobile-drawer-contact">
-          <a href="tel:9600001600" className="mobile-contact-item">
-            <PhoneCall size={16} /> 9600001600
+          <a href="tel:9600001300" className="mobile-contact-item">
+            <PhoneCall size={16} /> 9600001300
           </a>
           <a href="mailto:brainobrainmadurai@gmail.com" className="mobile-contact-item">
             <Mail size={16} /> brainobrainmadurai@gmail.com

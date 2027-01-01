@@ -7,7 +7,7 @@ import './Contact.css';
 const Contact = () => {
   const { settings } = useContent();
 
-  const phone = settings?.phone || '9600001600';
+  const phone = settings?.phone || '9600001300';
   const email = settings?.email || 'brainobrainmadurai@gmail.com';
   // Franchise enquiry form state
   const [franchiseData, setFranchiseData] = useState({

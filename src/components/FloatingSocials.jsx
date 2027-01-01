@@ -61,8 +61,8 @@ const MiniProfileCard = ({ type, handle, contact, followers, likes }) => {
 const FloatingSocials = () => {
   const { settings } = useContent();
 
-  const phone = settings?.phone || '9600001600';
-  const whatsappNumber = settings?.whatsapp || '919600001600';
+  const phone = settings?.phone || '9600001300';
+  const whatsappNumber = settings?.whatsapp || '919600001300';
   const whatsappUrl = settings?.whatsapp_chat_url || `https://wa.me/${whatsappNumber}`;
   const instagramUrl = settings?.instagram_url || 'https://www.instagram.com/brainobrain_madurai/?hl=en';
   const instagramHandle = settings?.instagram_handle || '@brainobrain_madurai';
