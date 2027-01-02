@@ -85,7 +85,7 @@ const CenterDetails = () => {
       });
     };
 
-    fetch(`/api/centers/${id}`)
+    fetch(`${API_URL}/api/centers/${id}`)
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('no api'))))
       .then(async (data) => {
         if (cancelled) return;
@@ -180,7 +180,7 @@ const CenterDetails = () => {
     };
 
     const pollLiveData = (force = false) => {
-      fetch(`/api/centers/${id}/live-reviews${force ? '?force=1' : ''}`)
+      fetch(`${API_URL}/api/centers/${id}/live-reviews${force ? '?force=1' : ''}`)
         .then((res) => (res.ok ? res.json() : Promise.reject(new Error('no api'))))
         .then((data) => {
           if (cancelled) return;
@@ -199,7 +199,7 @@ const CenterDetails = () => {
         })
         .catch(() => { tryStaticOnce(); });
 
-      fetch(`/api/centers/${id}/social-posts`)
+      fetch(`${API_URL}/api/centers/${id}/social-posts`)
         .then((res) => (res.ok ? res.json() : Promise.reject(new Error('no api'))))
         .then((posts) => {
           if (cancelled) return;
@@ -955,13 +955,13 @@ const CenterDetails = () => {
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                 <a
-                  href={`tel:${center?.phone || '9600001600'}`}
+                  href={`tel:${center?.phone || '9600001300'}`}
                   style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#1e293b', fontSize: '0.95rem', fontWeight: '600' }}
                 >
                   <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: '#ecfdf5', color: '#04724d', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Phone size={16} />
                   </div>
-                  <span>{center?.phoneDisplay || center?.phone || '9600001600'}</span>
+                  <span>{center?.phone || center?.phoneDisplay || '9600001300'}</span>
                 </a>
 
                 <a

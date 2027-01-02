@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Map, MapPin, Info } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import { centersData, districtsList } from '../data/centersData';
+import { API_URL } from '../config/api';
 import franchiseImg from '../assets/franchising.png';
 import './Franchising.css';
 
@@ -29,8 +30,8 @@ const Franchising = () => {
     const fetchData = async () => {
       try {
         const [distRes, centersRes] = await Promise.all([
-          fetch('/api/districts').catch(() => null),
-          fetch('/api/centers').catch(() => null)
+          fetch(`${API_URL}/api/districts`).catch(() => null),
+          fetch(`${API_URL}/api/centers`).catch(() => null)
         ]);
 
         if (distRes && distRes.ok) {

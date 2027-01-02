@@ -655,7 +655,7 @@ const CentersManager = ({ addToast }) => {
                     </div>
                     <div className="form-group">
                       <label>Primary Phone</label>
-                      <input className="form-control" value={editingCenter.phone || ''} onChange={e => setEditingCenter({ ...editingCenter, phone: e.target.value })} />
+                      <input className="form-control" value={editingCenter.phone || ''} onChange={e => setEditingCenter({ ...editingCenter, phone: e.target.value, phone_display: e.target.value })} />
                     </div>
                     <div className="form-group">
                       <label>Email</label>
