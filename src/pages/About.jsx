@@ -74,9 +74,9 @@ const About = () => {
                 </div>
                 <h3 className="ribbon-title">Core Values</h3>
                 <p className="ribbon-text">
-                  {content?.about?.valuesItem1Desc || "We empower individuals to exceed their potential and make a meaningful impact on the world."}
+                  {content?.about?.valuesItem1Desc || "At Brainobrain, we believe every child has the potential to shine. Guided by love, honesty, fun and happiness, we create a joyful space where children build confidence, think creatively and give their best."}
                   <br/><br/>
-                  {content?.about?.valuesItem2Desc || "Let's create brighter futures, stronger communities, and a better world together."}
+                  {content?.about?.valuesItem2Desc || "Together as one Big Family, we work towards brighter futures, stronger communities and a better world."}
                 </p>
               </div>
             </div>

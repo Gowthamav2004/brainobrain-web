@@ -60,9 +60,9 @@ const defaultContent = {
     missionItem2Title: "Mission 02",
     missionItem2Desc: "To provide unwavering support to guide you toward your goals and foster personal connections within our Big Family.",
     valuesItem1Title: "Core Value 01",
-    valuesItem1Desc: "We empower individuals to exceed their potential and make a meaningful impact on the world.",
+    valuesItem1Desc: "At Brainobrain, we believe every child has the potential to shine. Guided by love, honesty, fun and happiness, we create a joyful space where children build confidence, think creatively and give their best.",
     valuesItem2Title: "Core Value 02",
-    valuesItem2Desc: "Let's create brighter futures, stronger communities, and a better world together."
+    valuesItem2Desc: "Together as one Big Family, we work towards brighter futures, stronger communities and a better world."
   },
   programs: {
     title: "Our Programs",

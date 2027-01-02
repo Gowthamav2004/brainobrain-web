@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Map, MapPin, Info } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import { centersData, districtsList } from '../data/centersData';
@@ -16,6 +16,8 @@ const fallbackDistricts = districtsList?.length
 
 const Franchising = () => {
   const { content } = useContent();
+  const [searchParams] = useSearchParams();
+  const centersOnly = searchParams.get('view') === 'centers';
   const [districts, setDistricts] = useState(fallbackDistricts);
   // Seed with static centers so Netlify/mobile still shows listings when API is unreachable
   const [centers, setCenters] = useState(centersData);
@@ -68,51 +70,63 @@ const Franchising = () => {
 
   return (
     <div className="page-container franchising-page animate-fade-in" style={{ position: 'relative' }}>
-      <div className="about-hero" style={{ position: 'relative', zIndex: 1, background: 'linear-gradient(135deg, var(--primary-green-dark) 0%, var(--primary-green) 100%)', padding: '100px 20px 80px', borderBottomLeftRadius: '50px', borderBottomRightRadius: '50px' }}>
-        <div className="container text-center">
-          <h1 className="hero-title text-white">Franchising Opportunities</h1>
-          <p className="hero-subtitle text-white mt-10">
-            {content?.franchising?.subtitle || "Join the world's leading institute for children's skill development."}
-          </p>
+      {!centersOnly && (
+        <div className="about-hero" style={{ position: 'relative', zIndex: 1, background: 'linear-gradient(135deg, var(--primary-green-dark) 0%, var(--primary-green) 100%)', padding: '100px 20px 80px', borderBottomLeftRadius: '50px', borderBottomRightRadius: '50px' }}>
+          <div className="container text-center">
+            <h1 className="hero-title text-white">Franchising Opportunities</h1>
+            <p className="hero-subtitle text-white mt-10">
+              {content?.franchising?.subtitle || "Join the world's leading institute for children's skill development."}
+            </p>
+          </div>
         </div>
-      </div>
+      )}
 
       <section className="section-padding">
         <div className="container">
 
-          <div style={{ display: 'flex', gap: '60px', alignItems: 'flex-end', justifyContent: 'center', marginBottom: '60px', maxWidth: '1050px', margin: '0 auto', flexWrap: 'wrap' }}>
-            <div style={{ flex: '1 1 500px', maxWidth: '600px' }}>
-              <h2 className="section-title text-left" style={{ textAlign: 'left', fontSize: '2rem', marginBottom: '20px' }}>ELEVATE YOUR FUTURE WITH A BRAINOBRAIN FRANCHISE</h2>
-              <p style={{ marginBottom: '25px', fontSize: '1.1rem', lineHeight: '1.6' }}>
-                Discover our franchise opportunities designed to shape future leaders while providing entrepreneurial opportunities for aspiring individuals across the globe.
-              </p>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginTop: '30px', marginBottom: '20px', color: 'var(--primary-green)' }}>WHY A BRAINOBRAIN FRANCHISE?</h3>
-              <ul className="benefits-list text-left" style={{ textAlign: 'left' }}>
-                <li style={{ display: 'flex', alignItems: 'center', marginBottom: '30px' }}>
-                  <span className="check" style={{ minWidth: '32px', height: '32px', background: '#e8f5e9', color: '#04724d', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>✓</span>
-                  <div style={{ color: '#555', fontSize: '1.05rem', marginLeft: '12px' }}>
-                    <span style={{ color: '#333', fontWeight: '500', fontSize: '1.1rem' }}>Women Empowerment:</span> Ideal for women entrepreneurs looking for fulfilling careers.
-                  </div>
-                </li>
-                <li style={{ display: 'flex', alignItems: 'center', marginBottom: '30px' }}>
-                  <span className="check" style={{ minWidth: '32px', height: '32px', background: '#e8f5e9', color: '#04724d', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>✓</span>
-                  <div style={{ color: '#555', fontSize: '1.05rem', marginLeft: '12px' }}>
-                    <span style={{ color: '#333', fontWeight: '500', fontSize: '1.1rem' }}>Trusted, Established Brand:</span> High reputation and 20+ years of proven success.
-                  </div>
-                </li>
-                <li style={{ display: 'flex', alignItems: 'center', marginBottom: '30px' }}>
-                  <span className="check" style={{ minWidth: '32px', height: '32px', background: '#e8f5e9', color: '#04724d', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>✓</span>
-                  <div style={{ color: '#555', fontSize: '1.05rem', marginLeft: '12px' }}>
-                    <span style={{ color: '#333', fontWeight: '500', fontSize: '1.1rem' }}>Extensive Support:</span> Comprehensive teacher training, marketing resources, and academic materials.
-                  </div>
-                </li>
-              </ul>
-            </div>
+          {!centersOnly && (
+            <div style={{ display: 'flex', gap: '60px', alignItems: 'flex-end', justifyContent: 'center', marginBottom: '60px', maxWidth: '1050px', margin: '0 auto', flexWrap: 'wrap' }}>
+              <div style={{ flex: '1 1 500px', maxWidth: '600px' }}>
+                <h2 className="section-title text-left" style={{ textAlign: 'left', fontSize: '2rem', marginBottom: '20px' }}>ELEVATE YOUR FUTURE WITH A BRAINOBRAIN FRANCHISE</h2>
+                <p style={{ marginBottom: '25px', fontSize: '1.1rem', lineHeight: '1.6' }}>
+                  Discover our franchise opportunities designed to shape future leaders while providing entrepreneurial opportunities for aspiring individuals across the globe.
+                </p>
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginTop: '30px', marginBottom: '20px', color: 'var(--primary-green)' }}>WHY A BRAINOBRAIN FRANCHISE?</h3>
+                <ul className="benefits-list text-left" style={{ textAlign: 'left' }}>
+                  <li style={{ display: 'flex', alignItems: 'center', marginBottom: '30px' }}>
+                    <span className="check" style={{ minWidth: '32px', height: '32px', background: '#e8f5e9', color: '#04724d', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>✓</span>
+                    <div style={{ color: '#555', fontSize: '1.05rem', marginLeft: '12px' }}>
+                      <span style={{ color: '#333', fontWeight: '500', fontSize: '1.1rem' }}>Women Empowerment:</span> Ideal for women entrepreneurs looking for fulfilling careers.
+                    </div>
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'center', marginBottom: '30px' }}>
+                    <span className="check" style={{ minWidth: '32px', height: '32px', background: '#e8f5e9', color: '#04724d', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>✓</span>
+                    <div style={{ color: '#555', fontSize: '1.05rem', marginLeft: '12px' }}>
+                      <span style={{ color: '#333', fontWeight: '500', fontSize: '1.1rem' }}>Trusted, Established Brand:</span> High reputation and 20+ years of proven success.
+                    </div>
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'center', marginBottom: '30px' }}>
+                    <span className="check" style={{ minWidth: '32px', height: '32px', background: '#e8f5e9', color: '#04724d', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>✓</span>
+                    <div style={{ color: '#555', fontSize: '1.05rem', marginLeft: '12px' }}>
+                      <span style={{ color: '#333', fontWeight: '500', fontSize: '1.1rem' }}>Extensive Support:</span> Comprehensive teacher training, marketing resources, and academic materials.
+                    </div>
+                  </li>
+                </ul>
+              </div>
 
-            <div style={{ flex: '1 1 400px', display: 'flex', justifyContent: 'center' }}>
-              <img src={franchiseImg} alt="Brainobrain Kid" style={{ maxWidth: '100%', height: 'auto', maxHeight: '450px', objectFit: 'contain' }} />
+              <div style={{ flex: '1 1 400px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '18px' }}>
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new Event('openFranchiseModal'))}
+                  className="btn btn-accent"
+                  style={{ cursor: 'pointer', border: 'none', padding: '12px 32px', fontSize: '1rem', fontWeight: 700, borderRadius: '999px' }}
+                >
+                  Enquire
+                </button>
+                <img src={franchiseImg} alt="Brainobrain Franchise" style={{ maxWidth: '100%', height: 'auto', maxHeight: '450px', objectFit: 'contain' }} />
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="section-title-area text-center mb-10">
             <h2 className="section-title">FIND A CENTER</h2>

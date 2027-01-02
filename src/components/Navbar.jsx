@@ -62,14 +62,14 @@ const Navbar = () => {
               <Mail size={18} />
               <span>{email}</span>
             </a>
-            <Link to="/contactus" className="top-header-cta">Find Center</Link>
+            <Link to="/contactus" className="top-header-cta">Contact Us</Link>
           </div>
         </div>
       </div>
 
       {/* ─── 4-Action Chevron Ribbon Bar ─── */}
       <div className="header-action-ribbon" role="navigation" aria-label="Quick Actions">
-        <Link to="/franchising" className="ribbon-seg ribbon-blue">
+        <Link to="/franchising?view=centers" className="ribbon-seg ribbon-blue">
           FIND YOUR NEAREST CENTER
         </Link>
         <button
